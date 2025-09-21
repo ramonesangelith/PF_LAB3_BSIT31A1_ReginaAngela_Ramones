@@ -1,0 +1,57 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Greed Island — @ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+    <!-- TODO: Add Greed Island themed CSS and fonts here -->
+    <style>
+    /* Simple Greed Island theme: tropical palette & card-like nav */
+    body { font-family: 'Segoe UI', Roboto, Arial, sans-serif; background:linear-gradient(#fdf6e3, #f0e6d6); }
+    header { background: url('/images/theme/greed-island-banner.jpg')center/cover no-repeat; padding: 2rem; color: white; box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+    nav { display:flex; gap:1rem; align-items:center; }
+    .nav-link { padding: .5rem .75rem; background: rgba(255,255,255,.15);border-radius: .5rem; color: white; text-decoration:none; }
+    .container { max-width: 1000px; margin: 1rem auto; padding: 1rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Greed Island</h1>
+            <nav>
+                <a class="nav-link" asp-controller="Home" aspaction="Index">Home</a>
+                <a class="nav-link" asp-controller="Cards" aspaction="Index">Cards</a>
+                <a class="nav-link" asp-controller="Home" aspaction="Privacy">About</a>
+                @if (SignInManager.IsSignedIn(User))
+                {
+                    <span style="margin-left:auto">Hello @User.Identity.Name</span>
+                    <form method="post" asp-area="Identity" asp-page="/Account/Logout" style="display:inline">
+                        <button type="submit" class="nav-link">Logout</button>
+                    </form>
+                }
+                else
+                    {
+                        <a class="nav-link" asp-area="Identity" asp-page="/Account/Login">Login</a>
+                        <a class="nav-link" asp-area="Identity" asp-page="/Account/Register">Register</a>
+                    }
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        @RenderBody()
+    </div>
+    <footer style="text-align:center;padding:1rem;border-top:1px solid#eee;margin-top:2rem;">
+        <div class="container">
+            Greed Island Theme • GreedIsland-MVC • ©
+            YourName
+        </div>
+    </footer>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

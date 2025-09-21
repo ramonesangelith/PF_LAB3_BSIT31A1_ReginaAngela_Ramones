@@ -1,0 +1,36 @@
+﻿@model RamonesAutoMobs.Models.Card
+@{
+    ViewData["Title"] = "Edit Card";
+}
+<h2>Edit Card</h2>
+
+<form asp-action="Edit" method="post">
+    <input asp-for="Id" type="hidden" />
+    <div>
+        <label>Name</label>
+        <input asp-for="Name" />
+    </div>
+    <div>
+        <label>Rarity</label>
+        <select asp-for="Rarity" aspitems="Html.GetEnumSelectList<RamonesAutoMobs.Models.Rarity>()"></select>
+    </div>
+    <div>
+        <label>Character Image URL</label>
+        <input asp-for="CharacterImageUrl" />
+    </div>
+    <div>
+        <label>Description</label>
+<textarea asp-for="Description"></textarea>
+    </div>
+    <div>
+        <label>Power</label>
+        <input asp-for="Power" type="number" />
+    </div>
+    <div>
+        <button type="submit">Save</button>
+        <a asp-action="Index">Cancel</a>
+    </div>
+</form>
+
+<!-- TODO: Show current images and allow replacing them; add validation and
+friendly UI. -->

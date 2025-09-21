@@ -1,0 +1,43 @@
+﻿@model IEnumerable<RamonesAutoMobs.Models.Card>
+@{
+ ViewData["Title"] = "Cards";
+}
+<h2>Cards</h2>
+<!-- TODO: Add search, filter by rarity, and pagination controls -->
+
+<p>
+    @if (User.Identity.IsAuthenticated)
+    {
+        <a asp-action="Create" class="btn">Create New Card</a>
+    }
+</p>
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Rarity</th>
+            <th>Power</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Rarity</td>
+                <td>@item.Power</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <a asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<!-- TODO: Improve layout: show cards as cards (grid) with images and hover
+effects to match the Greed Island theme. -->
